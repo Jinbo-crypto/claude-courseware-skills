@@ -1,0 +1,20 @@
+<script>
+/* 虚拟时钟：接管 setTimeout / setInterval / requestAnimationFrame / performance.now，
+   让页面里靠定时器驱动的动画可以按帧精确推进（配合 tail.html 的 __seek）。必须放在 <head> 最前面。 */
+(function(){
+  var vt=0, timers=[], rafs=[], id=1;
+  performance.now=function(){return vt;};
+  function add(fn,ms,a,iv){var i=id++; timers.push({i:i,t:vt+Math.max(+ms||0,0),fn:fn,a:a,iv:iv}); return i;}
+  window.setTimeout=function(fn,ms){return add(fn,ms,[].slice.call(arguments,2),0);};
+  window.setInterval=function(fn,ms){return add(fn,ms,[].slice.call(arguments,2),Math.max(+ms||0,4));};
+  window.clearTimeout=window.clearInterval=function(i){timers=timers.filter(function(x){return x.i!==i});};
+  window.requestAnimationFrame=function(cb){var i=id++; rafs.push({i:i,cb:cb}); return i;};
+  window.cancelAnimationFrame=function(i){rafs=rafs.filter(function(x){return x.i!==i});};
+  window.__advance=function(to){
+    for(var g=0;g<5000;g++){ timers.sort(function(a,b){return a.t-b.t}); var x=timers[0]; if(!x||x.t>to)break;
+      vt=x.t; if(x.iv)x.t+=x.iv; else timers.shift();
+      try{ typeof x.fn==='function'?x.fn.apply(null,x.a):(0,eval)(x.fn); }catch(e){} }
+    vt=to; var r=rafs; rafs=[]; r.forEach(function(o){try{o.cb(vt)}catch(e){}});
+  };
+})();
+</script>

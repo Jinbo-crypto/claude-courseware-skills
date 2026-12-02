@@ -1,0 +1,17 @@
+# OS & Explorer metadata
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / QA / temporary build outputs
+node_modules/
+qa_shots/
+live_out/
+*_unpacked/
+*.tmp

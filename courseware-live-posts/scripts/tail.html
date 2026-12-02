@@ -1,0 +1,206 @@
+<script>
+/* 课件专属交互：按 document.title 区分，避免影响别的课件 */
+if(/我的白鸽/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  // P06: 啄米游戏，点对的读音，再“下一粒”，做三题
+  window.__CUSTOM[6]=function(at,s){
+    var src=[].slice.call(s.querySelectorAll('.dv-pk-src li')).map(function(l){return l.textContent.trim().split('|')});
+    var pick=function(){
+      var w=(s.querySelector('.dv-pk-word')||{}).textContent||'', ok=null;
+      src.forEach(function(r){ if(w.indexOf(r[1])>=0||w.indexOf(r[0])>=0) ok=r[2]; });
+      [].slice.call(s.querySelectorAll('.dv-pk-opt')).forEach(function(b){ if(ok&&b.textContent.indexOf(ok)>=0) b.click(); });
+    };
+    var nx=function(){ var b=s.querySelector('.dv-pk-next'); if(b) b.click(); };
+    at(500,pick); at(2400,nx); at(2900,pick); at(4800,nx); at(5300,pick);
+    return 7000;
+  };
+  // P16: 四道判断依次答对，四只白鸽飞走
+  window.__CUSTOM[16]=function(at,s){
+    [].slice.call(s.querySelectorAll('.dv-qz-list li')).forEach(function(li,k){
+      var b=li.querySelector('button[data-v="'+li.getAttribute('data-ans')+'"]');
+      at(400+k*1300,function(){ b.click(); });
+    });
+    return 7000;
+  };
+  // P36: 仰视 → 俯瞰
+  window.__CUSTOM[36]=function(at,s){ var b=s.querySelectorAll('[data-act="tab"]'); at(200,function(){b[0].click()}); at(3300,function(){b[1].click()}); return 6800; };
+  // 点开“点一下看答案”/诗句里的蛋（.rv）
+  [2,8,9,12,22,24,37].forEach(function(p){
+    window.__CUSTOM[p]=function(at,s){ var r=[].slice.call(s.querySelectorAll('.rv')); var g=r.length>4?800:1300;
+      r.forEach(function(e,k){ at(500+k*g,function(){e.click()}); }); return Math.min(7000,500+r.length*g+1500); };
+  });
+  // P28: 依次点亮几句声音
+  window.__CUSTOM[28]=function(at,s){ [].slice.call(s.querySelectorAll('[data-act="snd"]')).forEach(function(b,k){ at(300+k*700,function(){b.click()}); }); return 6200; };
+}
+if(/诫子书/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  window.__CUSTOM[6]=function(at,s){ var b=s.querySelector('[data-act="follow"]'); at(400,function(){b.click()}); return 7000; };   // 跟读：逐段亮起
+  window.__CUSTOM[16]=function(at,s){ [].slice.call(s.querySelectorAll('.kb-fc')).forEach(function(e,k){ at(400+k*650,function(){e.click()}); }); return 6800; };   // 翻签条
+  window.__CUSTOM[20]=function(at,s){ var b=s.querySelector('[data-act="fade"]'); [800,2300,3800,5300].forEach(function(t){ at(t,function(){b.click()}); }); return 6800; };   // 消一层
+  window.__CUSTOM[27]=function(at,s){ var b=s.querySelectorAll('[data-act="pool"]'); at(300,function(){b[0].click()}); at(3500,function(){b[1].click()}); return 7000; };   // 心躁 → 心静
+}
+if(/往事依依/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  var clickAll=function(at,els,t0,gap){ els.forEach(function(e,k){ at(t0+k*gap,function(){e.click()}); }); return t0+els.length*gap; };
+  window.__CUSTOM[2]=function(at,s){ var m=[].slice.call(s.querySelectorAll('.mem')); return clickAll(at,[m[0],m[4],m[5],m[8]],300,700)+1600; };
+  window.__CUSTOM[13]=function(at,s){ var b=s.querySelectorAll('.xc-bar .sbtn'); at(1300,function(){b[0].click()}); at(3600,function(){b[1].click()}); return 6600; };
+  window.__CUSTOM[17]=function(at,s){ return clickAll(at,[].slice.call(s.querySelectorAll('.jn-bag')),600,900)+1400; };
+}
+if(/巴特勒上尉/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  var clickAll2=function(at,els,t0,gap){ els.forEach(function(e,k){ at(t0+k*gap,function(){e.click()}); }); return t0+els.length*gap; };
+  window.__CUSTOM[10]=function(at,s){ return clickAll2(at,[].slice.call(s.querySelectorAll('.stp')),400,800)+1400; };
+  window.__CUSTOM[12]=function(){ return 7000; };   // 焚园：遗址照片 5.2s 后才出现
+  window.__CUSTOM[14]=function(at,s){ return clickAll2(at,[].slice.call(s.querySelectorAll('.fc')),300,600)+1200; };
+}
+if(/峨眉山月歌/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  var clickAll3=function(at,els,t0,gap){ els.forEach(function(e,k){ at(t0+k*gap,function(){e.click()}); }); return t0+els.length*gap; };
+  window.__CUSTOM[9]=function(at,s){ var b=s.querySelector('[data-act="moon"]'); at(3000,function(){b.click()}); return 6000; };   // 半轮 ⇄ 一轮
+  window.__CUSTOM[17]=function(at,s){ return clickAll3(at,[].slice.call(s.querySelectorAll('th[data-act="row"]')),500,800)+1400; };
+}
+if(/陈涉世家/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  window.__CUSTOM[15]=function(at,s){ var b=s.querySelector('[data-act="fish"]'); at(600,function(){b.click()}); return 5500; };   // 剖开鱼腹
+  window.__CUSTOM[17]=function(at,s){ var b=s.querySelector('[data-act="fox"]'); at(400,function(){b.click()}); return 6000; };   // 听狐鸣
+  window.__CUSTOM[33]=function(at,s){ [].slice.call(s.querySelectorAll('.cs-bag')).forEach(function(e,k){ at(500+k*900,function(){e.click()}); }); return 6800; };   // 六个锦囊
+}
+if(/朝花夕拾/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  // P04: 温故十只抽屉，依次拉开 4 只代表性抽屉，展品展签轮流呈现
+  window.__CUSTOM[4]=function(at,s){
+    var btns=s.querySelectorAll('.zx-dw');
+    if(btns.length>=10){
+      at(300,function(){btns[1].click()});   // 02 阿长与山海经
+      at(1800,function(){btns[5].click()});  // 06 从百草园到三味书屋
+      at(3300,function(){btns[6].click()});  // 07 父亲的病
+      at(4800,function(){btns[8].click()});  // 09 藤野先生
+    }
+    return 6500;
+  };
+  // P33: 鉴定真伪，逐条点击判断，红绿真/伪印章旋转盖下
+  window.__CUSTOM[33]=function(at,s){
+    var items=s.querySelectorAll('.zx-tf-i');
+    [0,1,2,3,4,5].forEach(function(i){
+      if(items[i]){
+        at(300+i*950,function(){items[i].click()});
+      }
+    });
+    return 6500;
+  };
+}
+if(/简·爱/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{};
+  // P38: 给她换四个标签，依次翻转四个标签（自尊、平等、善良、坚强）
+  window.__CUSTOM[38]=function(at,s){
+    var tags=s.querySelectorAll('.je-flip');
+    [0,1,2,3].forEach(function(i){
+      if(tags[i]){
+        at(300+i*1100,function(){tags[i].click()});
+      }
+    });
+    return 6000;
+  };
+  // P39: 对的点亮，错的吹灭，依次点击 4 条判断，烛火点燃/吹灭冒烟
+  window.__CUSTOM[39]=function(at,s){
+    var items=s.querySelectorAll('.jk');
+    [0,1,2,3].forEach(function(i){
+      if(items[i]){
+        at(300+i*1100,function(){items[i].click()});
+      }
+    });
+    return 6000;
+  };
+}
+if(/出师表/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{}; window.__SPEED=window.__SPEED||{}; window.__NOSTEP=window.__NOSTEP||{};
+  var csbKey=function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})); };
+  window.__CUSTOM[34]=function(at,s){ var b=function(){s.querySelector('[data-act="gd-play"]').click()}; at(4200,b); at(6800,b); return 7000; };   // 跟读走字
+  window.__CUSTOM[41]=function(at,s){ at(4400,function(){s.querySelector('[data-act="zhen"]').click()}); return 6400; };   // 朕知道了：盖印
+  window.__CUSTOM[50]=function(at,s){ [500,2550,4600].forEach(function(t){ at(t,function(){var b=s.querySelector('[data-act="gm-pick"][data-v="1"]'); if(b)b.click()}); }); return 7500; };   // 三道难题全选对
+  window.__SPEED[51]=2.8; window.__NOSTEP[51]=1;   // 18.7 秒的年份推进压到约 7 秒
+  window.__CUSTOM[51]=function(at,s){ at(200,function(){s.querySelector('[data-act="sm-go"]').click()}); at(19000,csbKey); return 20300; };
+  window.__CUSTOM[1]=function(){ return 5200; };   // 等标题扫光走完
+  window.__CUSTOM[83]=function(){ return 6500; };   // 等流星落定
+  window.__SPEED[55]=1.35; window.__CUSTOM[55]=function(){ return 9400; };   // 等“13 次先帝”数完
+  window.__NOSTEP[79]=1;
+  window.__CUSTOM[79]=function(at,s){ var b=function(){s.querySelector('[data-act="sc-play"]').click()}; at(300,b); at(5000,csbKey); at(6800,b); return 7000; };   // 展卷
+}
+if(/《猫》/.test(document.title)){
+  window.__CUSTOM=window.__CUSTOM||{}; window.__SPEED=window.__SPEED||{}; window.__NOSTEP=window.__NOSTEP||{};
+  var maoKey=function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})); };
+  window.__CUSTOM[1]=function(){ return 6500; };    // 封面：红带逗猫
+  window.__CUSTOM[27]=function(){ return 5500; };
+  window.__CUSTOM[5]=function(at,s){ [].slice.call(s.querySelectorAll('.word')).forEach(function(e,k){ at(400+k*Math.min(330,5000/s.querySelectorAll('.word').length),function(){e.click()}); }); return 6600; };   // 逐词出示拼音
+  window.__SPEED[14]=1.3;
+  window.__CUSTOM[14]=function(at,s){ [].slice.call(s.querySelectorAll('[data-act="verb"]')).forEach(function(e,k){ at(300+k*1700,function(){e.click()}); }); return 9000; };   // 跑爬扑捉跃，每个动作做完再点下一个
+  // 场景页：按动画实际长度排步骤（默认节奏太快，会在动作中途结束）
+  var maoPlan=function(n,keys,total){ window.__NOSTEP[n]=1; window.__CUSTOM[n]=function(at){ keys.forEach(function(t){at(t,maoKey)}); return total; }; };
+  maoPlan(2,[3800,4800],6200);          // 等字打完
+  maoPlan(10,[1500],4430);   // 停在小猫完整可见的一帧，别被字卡挡住
+  maoPlan(17,[1200],6500);              // 门开、光出来
+  maoPlan(18,[1500,3200,4700],6500);    // 先找猫，再显出来
+  maoPlan(29,[2200],6000);              // 鸟死、羽毛飘落
+  window.__SPEED[34]=1.3; maoPlan(34,[800,2200],9000);   // 人影、木棒，小猫逃上屋瓦约 6 秒
+  maoPlan(36,[1000,4200],6200);         // 黑猫掠过约 2.8 秒
+  maoPlan(41,[1200],4500);              // 好久 → 永
+  maoPlan(47,[1800,3400],6000);
+  maoPlan(54,[1500],5500);
+  window.__NOSTEP[20]=1;
+  window.__CUSTOM[20]=function(at,s){ [].slice.call(s.querySelectorAll('th[data-act="row"]')).forEach(function(e,k){ at(400+k*850,function(){e.click()}); }); at(4800,maoKey); return 6400; };   // 逐行出示，再出同异
+}
+/* 放在 </body> 前。__setup()：找到当前页、排好“每隔一会儿按一次 →”的时间表、返回录制区域；
+   __seek(ms)：把虚拟时钟和所有 CSS/Web 动画推进到 ms 毫秒。
+   单页自定义交互（点 tab、点按钮）在 CUSTOM 里按页号加：CUSTOM[页号]=function(at){ at(毫秒,函数); return 总时长ms; } */
+(function(){
+  var born=new Map(), q=[];
+  var MAXDUR=7000;                       // 单段最长 7 秒
+  var CUSTOM=window.__CUSTOM||{};
+  var SP=1;                              // 时间压缩：window.__SPEED[页号]=倍数，长动画按倍速录进 7 秒
+  function key(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})); }
+  function activeSlide(){
+    var all=[].slice.call(document.querySelectorAll('.slide'));
+    var a=all.filter(function(s){return /(^|\s)(is-active|active|current)(\s|$)/.test(s.className)});
+    if(a.length===1) return a[0];
+    var vis=all.filter(function(s){var cs=getComputedStyle(s),r=s.getBoundingClientRect();
+      return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0&&r.width>200&&!s.inert});
+    return vis[0]||all[0];
+  }
+  window.__setup=function(){
+    __advance(50);
+    // 工具栏、快捷键提示条（#toast 会在 500ms 后才弹出，所以用 CSS 一直藏住）
+    var hide=document.createElement('style');
+    hide.textContent='.toolbar,#bar,#tools,#editbar,#hint,.hint,.t-hint,#toast,.toast,#tEdit,.pg-hint{display:none!important}';
+    document.head.appendChild(hide);
+    var s=activeSlide();
+    var steps=0; s.querySelectorAll('[data-step]').forEach(function(e){steps=Math.max(steps,+e.getAttribute('data-step')||0)});
+    if(!steps) steps=s.querySelectorAll('.frag').length;
+    var slow=s.querySelector('[data-rain],[data-scene],[data-follow-step]');
+    var gap=slow?1100:(steps>6?420:650), t=500;
+    if(500+steps*gap+1400>MAXDUR) gap=Math.max(250,(MAXDUR-1900)/steps);
+    var pn=+(location.hash.replace(/\D/g,'')||0);
+    SP=(window.__SPEED||{})[pn]||1;
+    if((window.__NOSTEP||{})[pn]) steps=0;   // window.__NOSTEP[页号]：不自动按 →，全部由 CUSTOM 安排
+    for(var k=0;k<steps;k++){ q.push(t); t+=gap; }
+    var dur=Math.max(t+(slow?1400:900),2600);
+    q.forEach(function(ms){ setTimeout(key,ms); });
+    var n=+(location.hash.replace(/\D/g,'')||0);
+    if(CUSTOM[n]) dur=Math.max(dur,CUSTOM[n](function(ms,fn){setTimeout(fn,ms)},s)||0);
+    if(steps===0&&!CUSTOM[n]){            // 没有分步的页（封面等）：让页面里的元素依次淡入
+      var kids=[].slice.call(s.children).filter(function(e){return e.getBoundingClientRect().width>0});
+      kids.forEach(function(el,k){ el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+        {duration:900,delay:200+k*380,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}); });
+      dur=Math.max(dur,200+kids.length*380+1500);
+    }
+    born.clear(); document.getAnimations().forEach(function(a){born.set(a,0); a.pause(); try{a.currentTime=0}catch(e){}});
+    var r=s.getBoundingClientRect();
+    return {dur:Math.min(dur,(MAXDUR+600)*SP)/SP, steps:steps, x:r.left, y:r.top, w:r.width, h:r.height};
+  };
+  window.__seek=function(ms){
+    ms*=SP;
+    __advance(ms+50);
+    document.getAnimations().forEach(function(a){ if(!born.has(a)){ born.set(a,ms); a.pause(); } });
+    born.forEach(function(b,a){ try{ a.currentTime=Math.max(0,ms-b); }catch(e){} });
+  };
+})();
+</script>

@@ -1,0 +1,3 @@
+/* 本课专用样式：只写这一课独有的版式，通用组件都在工具包 base.css 里，不要重复。
+   页面上的字一律 ≥ 40px；默认优先制作浅色模式（仅课文与浅色画风极度不契合时在 deck.json 写 "theme":"dark" 制作深色模式），不再制作双色模式。 */
+.cvg-art{position:absolute;right:0;bottom:0;width:1100px;height:520px;color:var(--acc);pointer-events:none}
